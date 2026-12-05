@@ -1,0 +1,7 @@
+pdfplumber
+sentence-transformers
+numpy
+faiss-cpu
+openai
+python-dotenv
+streamlit

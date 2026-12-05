@@ -1,0 +1,24 @@
+# secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# generated artefacts (regenerable from scripts)
+script/embeddings.npy
+script/chunk_ids.json
+script/embed_meta.json
+script/faiss_store/
+script/eval_results.json
+script/raw_pages.json
+script/cleaned_pages.json
+script/chunks.json
+
+# OS
+.DS_Store
+Thumbs.db

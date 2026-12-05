@@ -1,0 +1,20 @@
+[
+  {"id":"q01","q":"What is the minimum number of players a team must have for a match to continue?","expect":"seven","law":3,"answerable":true},
+  {"id":"q02","q":"What is the maximum number of substitutes that may be used in an official competition?","expect":"five","law":3,"answerable":true},
+  {"id":"q03","q":"How wide are the goalposts (distance between the inside of the posts)?","expect":"7.32","law":1,"answerable":true},
+  {"id":"q04","q":"What is the pressure range for a match ball at sea level?","expect":"0.6","law":2,"answerable":true},
+  {"id":"q05","q":"From what distance must opponents be from the ball at a free kick?","expect":"9.15","law":13,"answerable":true},
+  {"id":"q06","q":"How far from the goal line is the penalty mark?","expect":"11","law":14,"answerable":true},
+  {"id":"q07","q":"How long is each half of a standard senior match?","expect":"45","law":7,"answerable":true},
+  {"id":"q08","q":"When is a player in an offside position?","expect":"nearer to the opponents' goal line than both the ball and the second-last opponent","law":11,"answerable":true},
+  {"id":"q09","q":"What is the minimum height of a corner flagpost?","expect":"1.5","law":1,"answerable":true},
+  {"id":"q10","q":"How long must the player being substituted take to leave the field after the substitution board is shown?","expect":"ten","law":3,"answerable":true},
+  {"id":"q11","q":"Does a goal count if the ball touches the referee and then enters the goal?","expect":"dropped ball","law":9,"answerable":true},
+  {"id":"q12","q":"What is the radius of the corner arc?","expect":"1","law":1,"answerable":true},
+  {"id":"q13","q":"What does the Glossary say a 'dropped ball' is?","expect":"dropped ball","law":null,"answerable":true},
+  {"id":"q14","q":"What changed in Law 3 for the 2026/27 season?","expect":"substitut","law":3,"answerable":true,"part":"Law changes 2026/27"},
+  {"id":"q15","q":"How does the VAR protocol define a 'clear and obvious error'?","expect":"clear","law":null,"answerable":true,"part":"VAR protocol"},
+  {"id":"q16","q":"What is the offside rule in ice hockey?","expect":"not_found","law":null,"answerable":false},
+  {"id":"q17","q":"How many timeouts does each team get in the NBA?","expect":"not_found","law":null,"answerable":false},
+  {"id":"q18","q":"What is the maximum salary cap in the Premier League?","expect":"not_found","law":null,"answerable":false}
+]
