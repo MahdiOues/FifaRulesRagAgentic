@@ -1,0 +1,211 @@
+{
+  "summary": {
+    "questions": 18,
+    "correct": 13,
+    "correct_refusals": "3/3",
+    "avg_latency_s": 0.8,
+    "input_tokens": 21195,
+    "output_tokens": 454,
+    "llm_calls": 18
+  },
+  "details": [
+    {
+      "id": "q01",
+      "question": "What is the minimum number of players a team must have for a match to continue?",
+      "answerable": true,
+      "answer": "A team must have a minimum of seven players for a match to continue [S1].",
+      "correct": true,
+      "latency_s": 0.91,
+      "input_tokens": 1111,
+      "output_tokens": 19,
+      "llm_calls": 1
+    },
+    {
+      "id": "q02",
+      "question": "What is the maximum number of substitutes that may be used in an official competition?",
+      "answerable": true,
+      "answer": "The maximum number of substitutes that may be used in an official competition is five [S2].",
+      "correct": true,
+      "latency_s": 0.47,
+      "input_tokens": 1015,
+      "output_tokens": 20,
+      "llm_calls": 1
+    },
+    {
+      "id": "q03",
+      "question": "How wide are the goalposts (distance between the inside of the posts)?",
+      "answerable": true,
+      "answer": "The distance between the inside of the posts is 7.32 m (8 yds) [S1].",
+      "correct": true,
+      "latency_s": 0.64,
+      "input_tokens": 1396,
+      "output_tokens": 25,
+      "llm_calls": 1
+    },
+    {
+      "id": "q04",
+      "question": "What is the pressure range for a match ball at sea level?",
+      "answerable": true,
+      "answer": "The pressure for a match ball at sea level must be equal to 0.6–1.1 atmosphere (600–1,100 g/cm²) or 8.5 lbs/sq in–15.6 lbs/sq in [S1].",
+      "correct": true,
+      "latency_s": 0.67,
+      "input_tokens": 1464,
+      "output_tokens": 59,
+      "llm_calls": 1
+    },
+    {
+      "id": "q05",
+      "question": "From what distance must opponents be from the ball at a free kick?",
+      "answerable": true,
+      "answer": "At a free kick, all opponents must remain at least 9.15 m (10 yds) from the ball, unless they are on their own goal line between the goalposts [S1].",
+      "correct": true,
+      "latency_s": 0.92,
+      "input_tokens": 1642,
+      "output_tokens": 44,
+      "llm_calls": 1
+    },
+    {
+      "id": "q06",
+      "question": "How far from the goal line is the penalty mark?",
+      "answerable": true,
+      "answer": "The penalty mark is 11 m (12 yds) from the midpoint between the goalposts [S1].",
+      "correct": true,
+      "latency_s": 0.57,
+      "input_tokens": 1546,
+      "output_tokens": 26,
+      "llm_calls": 1
+    },
+    {
+      "id": "q07",
+      "question": "How long is each half of a standard senior match?",
+      "answerable": true,
+      "answer": "Each half of a standard senior match lasts 45 minutes [S1].",
+      "correct": true,
+      "latency_s": 0.88,
+      "input_tokens": 1058,
+      "output_tokens": 17,
+      "llm_calls": 1
+    },
+    {
+      "id": "q08",
+      "question": "When is a player in an offside position?",
+      "answerable": true,
+      "answer": "A player is in an offside position if any part of the head, body, or feet is in the opponents’ half (excluding the halfway line) and any part of the head, body, or feet is nearer to the opponents’ goal line than both the ball and the second-last opponent [S1]. The hands and arms of all players, including goalkeepers, are not considered for this determination, with the upper boundary of the arm defined as being in line with the bottom of the armpit [S1]. A player is not in an offside position if they are level with the second-last opponent or the last two opponents [S1].",
+      "correct": false,
+      "latency_s": 1.21,
+      "input_tokens": 1346,
+      "output_tokens": 134,
+      "llm_calls": 1
+    },
+    {
+      "id": "q09",
+      "question": "What is the minimum height of a corner flagpost?",
+      "answerable": true,
+      "answer": "The minimum height of a corner flagpost is 1.5 m (5 ft) [S1].",
+      "correct": true,
+      "latency_s": 0.76,
+      "input_tokens": 1195,
+      "output_tokens": 23,
+      "llm_calls": 1
+    },
+    {
+      "id": "q10",
+      "question": "How long must the player being substituted take to leave the field after the substitution board is shown?",
+      "answerable": true,
+      "answer": "The player being substituted must be off the field of play within ten seconds of the substitution board being shown [S1].",
+      "correct": true,
+      "latency_s": 0.88,
+      "input_tokens": 1139,
+      "output_tokens": 25,
+      "llm_calls": 1
+    },
+    {
+      "id": "q11",
+      "question": "Does a goal count if the ball touches the referee and then enters the goal?",
+      "answerable": true,
+      "answer": "not found in the document",
+      "correct": false,
+      "latency_s": 0.96,
+      "input_tokens": 872,
+      "output_tokens": 6,
+      "llm_calls": 1
+    },
+    {
+      "id": "q12",
+      "question": "What is the radius of the corner arc?",
+      "answerable": true,
+      "answer": "The radius of the corner arc is 1 m (1 yd) [S2].",
+      "correct": true,
+      "latency_s": 0.77,
+      "input_tokens": 1161,
+      "output_tokens": 20,
+      "llm_calls": 1
+    },
+    {
+      "id": "q13",
+      "question": "What does the Glossary say a 'dropped ball' is?",
+      "answerable": true,
+      "answer": "not found in the document",
+      "correct": false,
+      "latency_s": 1.11,
+      "input_tokens": 861,
+      "output_tokens": 6,
+      "llm_calls": 1
+    },
+    {
+      "id": "q14",
+      "question": "What changed in Law 3 for the 2026/27 season?",
+      "answerable": true,
+      "answer": "not found in the document",
+      "correct": false,
+      "latency_s": 0.35,
+      "input_tokens": 155,
+      "output_tokens": 6,
+      "llm_calls": 1
+    },
+    {
+      "id": "q15",
+      "question": "How does the VAR protocol define a 'clear and obvious error'?",
+      "answerable": true,
+      "answer": "not found in the document",
+      "correct": false,
+      "latency_s": 1.07,
+      "input_tokens": 1179,
+      "output_tokens": 6,
+      "llm_calls": 1
+    },
+    {
+      "id": "q16",
+      "question": "What is the offside rule in ice hockey?",
+      "answerable": false,
+      "answer": "not found in the document",
+      "correct": true,
+      "latency_s": 0.85,
+      "input_tokens": 1346,
+      "output_tokens": 6,
+      "llm_calls": 1
+    },
+    {
+      "id": "q17",
+      "question": "How many timeouts does each team get in the NBA?",
+      "answerable": false,
+      "answer": "not found in the document",
+      "correct": true,
+      "latency_s": 0.78,
+      "input_tokens": 1161,
+      "output_tokens": 6,
+      "llm_calls": 1
+    },
+    {
+      "id": "q18",
+      "question": "What is the maximum salary cap in the Premier League?",
+      "answerable": false,
+      "answer": "not found in the document",
+      "correct": true,
+      "latency_s": 0.63,
+      "input_tokens": 1548,
+      "output_tokens": 6,
+      "llm_calls": 1
+    }
+  ]
+}

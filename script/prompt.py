@@ -48,22 +48,23 @@ def build_prompt(question, hits):
     return PROMPT_TEMPLATE.format(context="\n\n".join(blocks), question=question), hits
 
 # ---------------- checks ----------------
-r = Retriever()
+if __name__ == "__main__":
+    r = Retriever()
 
-def inspect(q, k=5, where=None, include_lc=False):
-    globals()["INCLUDE_LAW_CHANGES"] = include_lc
-    hits = r.retrieve(q, k=k, where=where)
-    prompt, used = build_prompt(q, hits)
-    print(f"\n===== Q: {q}  (raw={len(hits)} hits, used={len(used)}) =====")
-    for i, h in enumerate(used, 1):
-        print(f"  S{i}: {h['chunk_id']} [{h['part']}] Law {h.get('law_num')} "
-              f"§{h['section'][:45]} p.{h['pages']}")
-    print("  LAW-CHANGES IN PROMPT:",
-          any(h["part"] == "Law changes 2026/27" for h in used))
+    def inspect(q, k=5, where=None, include_lc=False):
+        globals()["INCLUDE_LAW_CHANGES"] = include_lc
+        hits = r.retrieve(q, k=k, where=where)
+        prompt, used = build_prompt(q, hits)
+        print(f"\n===== Q: {q}  (raw={len(hits)} hits, used={len(used)}) =====")
+        for i, h in enumerate(used, 1):
+            print(f"  S{i}: {h['chunk_id']} [{h['part']}] Law {h.get('law_num')} "
+                f"§{h['section'][:45]} p.{h['pages']}")
+        print("  LAW-CHANGES IN PROMPT:",
+            any(h["part"] == "Law changes 2026/27" for h in used))
 
-inspect("How many players can be substituted?", k=5)
-inspect("handball", k=4, where={"part": "Laws"})
-inspect("What is the offside rule in ice hockey?", k=3)
-# opt-in to see Law changes (for evaluation of that part)
-inspect("How many substitutes can be named in senior 'A' internationals?",
-        k=5, include_lc=True)
+    inspect("How many players can be substituted?", k=5)
+    inspect("handball", k=4, where={"part": "Laws"})
+    inspect("What is the offside rule in ice hockey?", k=3)
+    # opt-in to see Law changes (for evaluation of that part)
+    inspect("How many substitutes can be named in senior 'A' internationals?",
+            k=5, include_lc=True)

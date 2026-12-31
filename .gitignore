@@ -18,7 +18,8 @@ script/eval_results.json
 script/raw_pages.json
 script/cleaned_pages.json
 script/chunks.json
-
+script/traces.jsonl
 # OS
 .DS_Store
 Thumbs.db
+

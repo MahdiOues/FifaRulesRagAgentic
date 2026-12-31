@@ -1,10 +1,13 @@
 import json, numpy as np, faiss
 from sentence_transformers import SentenceTransformer
 
-INDEX_F = "faiss_store/index.faiss"
-IDMAP_F = "faiss_store/id_map.json"
-IMETA_F = "faiss_store/index_meta.json"
-CHUNKS  = "chunks.json"
+from pathlib import Path
+BASE = Path(__file__).resolve().parent
+
+INDEX_F = str(BASE / "faiss_store" / "index.faiss")
+IDMAP_F = BASE / "faiss_store" / "id_map.json"
+IMETA_F = BASE / "faiss_store" / "index_meta.json"
+CHUNKS  = BASE / "chunks.json"
 
 class Retriever:
     def __init__(self):
@@ -33,27 +36,32 @@ class Retriever:
             if len(out) == k:
                 break
         return out
+from functools import lru_cache
 
+@lru_cache(maxsize=1)
+def get_retriever():
+    return Retriever()
 # ---------------- checks ----------------
-r = Retriever()
-print("loaded:", r.index.ntotal, "chunks | model:", r.meta["model"])
+if __name__ == "__main__":
+    r = Retriever()
+    print("loaded:", r.index.ntotal, "chunks | model:", r.meta["model"])
 
-def show(q, k=5, where=None):
-    hits = r.retrieve(q, k=k, where=where)
-    print(f"\nQ: {q}   (k={k}, where={where})   -> {len(hits)} hits")
-    for h in hits:
-        print(f"  {h['score']:.3f}  {h['chunk_id']}  "
-              f"[{h['part']} | Law {h['law_num']} | p.{h['pages']}]  "
-              f"{h['section'][:50]}")
+    def show(q, k=5, where=None):
+        hits = r.retrieve(q, k=k, where=where)
+        print(f"\nQ: {q}   (k={k}, where={where})   -> {len(hits)} hits")
+        for h in hits:
+            print(f"  {h['score']:.3f}  {h['chunk_id']}  "
+                f"[{h['part']} | Law {h['law_num']} | p.{h['pages']}]  "
+                f"{h['section'][:50]}")
 
-# (1) baseline
-show("How many players can be substituted?")
-# (2) vary k
-show("What is offside?", k=3)
-show("What is offside?", k=8)
-# (3) metadata filter
-show("substitution", k=5, where={"law_num": 3})
-# (4) filter that excludes Law changes duplicates
-show("handball", k=5, where={"part": "Laws"})
-# (5) unanswerable-ish
-show("What is the offside rule in ice hockey?", k=3)
+    # (1) baseline
+    show("How many players can be substituted?")
+    # (2) vary k
+    show("What is offside?", k=3)
+    show("What is offside?", k=8)
+    # (3) metadata filter
+    show("substitution", k=5, where={"law_num": 3})
+    # (4) filter that excludes Law changes duplicates
+    show("handball", k=5, where={"part": "Laws"})
+    # (5) unanswerable-ish
+    show("What is the offside rule in ice hockey?", k=3)

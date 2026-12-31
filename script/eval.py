@@ -1,79 +1,55 @@
-# eval.py
 import json, re, time
+from pathlib import Path
 from generate import answer
+from retriever import get_retriever
 
-GOLD  = "gold.json"
-CONFIGS = [
-    {"k": 3, "where": None},
-    {"k": 5, "where": None},
-    {"k": 8, "where": None},
-    {"k": 5, "where": {"part": "Laws"}},
-]
-
-def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9 .']", " ", (s or "").lower())
+BASE  = Path(__file__).resolve().parent
+GOLD  = BASE / "gold.json"
+OUT   = BASE / "baseline_rag.json"
+K     = 5
+PAUSE = 15   # seconds between questions, to avoid Groq rate limits
 
 def is_correct(gold, out):
     if not gold["answerable"]:
         return out["not_found"]
     if out["not_found"]:
         return False
-    return gold["expect"].lower() in norm(out["answer"])
+    text = re.sub(r"\[S[^\]]*\]", " ", out["answer"]).lower()   # drop citations
+    exp  = gold["expect"].lower()
+    if exp[0].isdigit():   # "1" must not match "11" or "1.5"
+        return re.search(rf"(?<![\d.]){re.escape(exp)}(?!\.?\d)", text) is not None
+    return exp in text
 
-def citation_valid(gold, out):
-    if not gold["answerable"] or not out["sources"]:
-        return None
-    if gold.get("part"):
-        return any(s["part"] == gold["part"] for s in out["sources"])
-    if gold["law"] is None:
-        return True
-    return any(s.get("law_num") == gold["law"] for s in out["sources"])
+get_retriever()   # warm up, so model loading is not timed
+rows = []
+for g in json.loads(GOLD.read_text(encoding="utf-8")):
+    t0 = time.perf_counter()
+    try:
+        out = answer(g["q"], k=K)
+    except Exception as e:
+        print(g["id"], "ERROR", e)
+        continue
+    latency = time.perf_counter() - t0
+    rows.append({"id": g["id"], "question": g["q"], "answerable": g["answerable"],
+                 "answer": out["answer"], "correct": is_correct(g, out),
+                 "latency_s": round(latency, 2),
+                 "input_tokens": out["input_tokens"],
+                 "output_tokens": out["output_tokens"],
+                 "llm_calls": out["llm_calls"]})
+    print(g["id"], rows[-1]["correct"], rows[-1]["latency_s"])
+    time.sleep(PAUSE)
 
-def run(config):
-    with open(GOLD, encoding="utf-8") as f:
-        gold = json.load(f)
-    rows = []
-    for g in gold:
-        t0 = time.perf_counter()
-        try:
-            out = answer(g["q"], k=config["k"], where=config["where"])
-        except Exception as e:
-            out = {"answer": f"ERROR {e}", "not_found": False, "sources": []}
-        dt = time.perf_counter() - t0
-        rows.append({
-            "id": g["id"], "answerable": g["answerable"],
-            "correct": is_correct(g, out),
-            "cite":    citation_valid(g, out),
-            "not_found": out["not_found"],
-            "latency_s": round(dt, 2),
-        })
-    return rows
-
-def summarize(name, rows):
-    total      = len(rows)
-    correct    = sum(r["correct"] for r in rows)
-    unans      = [r for r in rows if not r["answerable"]]
-    refusal_ok = sum(r["not_found"] for r in unans)
-    cite_ok    = sum(1 for r in rows if r["cite"] is True)
-    cite_n     = sum(1 for r in rows if r["cite"] is not None)
-    avg_lat    = sum(r["latency_s"] for r in rows) / total
-    print(f"\n=== {name} ===")
-    print(f"  correct          : {correct}/{total}")
-    print(f"  refusals correct : {refusal_ok}/{len(unans)}")
-    print(f"  citation valid   : {cite_ok}/{cite_n}")
-    print(f"  avg latency      : {avg_lat:.2f}s")
-    return {"config": name, "correct": correct, "total": total,
-            "refusals": refusal_ok, "unans": len(unans),
-            "cite_ok": cite_ok, "cite_n": cite_n, "latency": avg_lat}
-
-if __name__ == "__main__":
-    results = []
-    all_rows = {}
-    for c in CONFIGS:
-        name = f"k={c['k']} where={c['where'] or 'none'}"
-        rows = run(c)
-        all_rows[name] = rows
-        results.append(summarize(name, rows))
-    with open("eval_results.json", "w", encoding="utf-8") as f:
-        json.dump({"summary": results, "details": all_rows}, f, indent=2, ensure_ascii=False)
-    print("\nSaved -> eval_results.json")
+n = len(rows)
+unans = [r for r in rows if not r["answerable"]]
+summary = {
+    "questions": n,
+    "correct": sum(r["correct"] for r in rows),
+    "correct_refusals": f"{sum(r['correct'] for r in unans)}/{len(unans)}",
+    "avg_latency_s": round(sum(r["latency_s"] for r in rows) / max(n, 1), 2),
+    "input_tokens": sum(r["input_tokens"] for r in rows),
+    "output_tokens": sum(r["output_tokens"] for r in rows),
+    "llm_calls": sum(r["llm_calls"] for r in rows),
+}
+OUT.write_text(json.dumps({"summary": summary, "details": rows},
+                          indent=2, ensure_ascii=False), encoding="utf-8")
+print(summary)

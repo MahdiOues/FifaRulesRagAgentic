@@ -1,0 +1,5 @@
+set;system;accuracy_pct;invented;avg_latency_s;input_tokens;output_tokens;llm_calls
+docs;agent_docs;88.89;2;11.79;88377;3829;59
+docs;rag;77.78;0;0.85;21195;454;18
+extra;agent_full;100.0;1;4.58;42260;2918;41
+extra;rag;15.38;0;1.08;12096;252;13

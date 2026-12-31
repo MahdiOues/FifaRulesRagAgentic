@@ -5,3 +5,9 @@ faiss-cpu
 openai
 python-dotenv
 streamlit
+langchain
+langgraph
+langchain-groq
+ddgs
+matplotlib
+openpyxl

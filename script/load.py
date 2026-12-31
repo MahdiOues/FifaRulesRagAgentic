@@ -1,7 +1,8 @@
 import json
 import pdfplumber
 
-PDF_PATH  = r"C:\Users\Reach\OneDrive\Bureau\FifaRulesRag\Laws of the Game 2026_27_single pages.pdf"  # Kaggle: "/kaggle/input/.../file.pdf"
+from pathlib import Path
+PDF_PATH = str(Path(__file__).resolve().parent.parent / "Laws of the Game 2026_27_single pages.pdf") # Kaggle: "/kaggle/input/.../file.pdf"
 OUT_PATH  = "raw_pages.json"
 START, END = 43, 260   # inclusive PDF page numbers (218 pages)
 

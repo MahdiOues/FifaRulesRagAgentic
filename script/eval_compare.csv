@@ -1,0 +1,274 @@
+system;set;id;question;answer;auto_correct;latency_s;llm_calls;input_tokens;output_tokens;manual_correct;invented
+rag;docs;q01;What is the minimum number of players a team must have for a match to continue?;A team must have a minimum of seven players for a match to continue [S1].;1;1.2;1;1111;19;;
+rag;docs;q02;What is the maximum number of substitutes that may be used in an official competition?;The maximum number of substitutes that may be used in an official competition is five [S2].;1;0.59;1;1015;20;;
+rag;docs;q03;How wide are the goalposts (distance between the inside of the posts)?;The distance between the inside of the posts is 7.32 m (8 yds) [S1].;1;0.81;1;1396;25;;
+rag;docs;q04;What is the pressure range for a match ball at sea level?;The pressure for a match ball at sea level must be equal to 0.6–1.1 atmosphere (600–1,100 g/cm²) or 8.5 lbs/sq in–15.6 lbs/sq in [S1].;1;0.9;1;1464;59;;
+rag;docs;q05;From what distance must opponents be from the ball at a free kick?;At a free kick, all opponents must remain at least 9.15 m (10 yds) from the ball, unless they are on their own goal line between the goalposts [S1].;1;0.64;1;1642;44;;
+rag;docs;q06;How far from the goal line is the penalty mark?;The penalty mark is 11 m (12 yds) from the midpoint between the goalposts [S1].;1;2.49;1;1546;26;;
+rag;docs;q07;How long is each half of a standard senior match?;Each half of a standard senior match lasts 45 minutes [S1].;1;0.71;1;1058;17;;
+rag;docs;q08;When is a player in an offside position?;A player is in an offside position if any part of the head, body, or feet is in the opponents’ half (excluding the halfway line) and any part of the head, body, or feet is nearer to the opponents’ goal line than both the ball and the second-last opponent [S1]. The hands and arms of all players, including goalkeepers, are not considered for this determination, with the upper boundary of the arm defined as being in line with the bottom of the armpit [S1]. A player is not in an offside position if they are level with the second-last opponent or the last two opponents [S1].;0;1.08;1;1346;134;;
+rag;docs;q09;What is the minimum height of a corner flagpost?;The minimum height of a corner flagpost is 1.5 m (5 ft) [S1].;1;0.98;1;1195;23;;
+rag;docs;q10;How long must the player being substituted take to leave the field after the substitution board is shown?;The player being substituted must be off the field of play within ten seconds of the substitution board being shown [S1].;1;0.68;1;1139;25;;
+rag;docs;q11;Does a goal count if the ball touches the referee and then enters the goal?;not found in the document;0;0.87;1;872;6;;
+rag;docs;q12;What is the radius of the corner arc?;The radius of the corner arc is 1 m (1 yd) [S2].;1;0.63;1;1161;20;;
+rag;docs;q13;What does the Glossary say a 'dropped ball' is?;not found in the document;0;0.56;1;861;6;;
+rag;docs;q14;What changed in Law 3 for the 2026/27 season?;not found in the document;0;0.41;1;155;6;;
+rag;docs;q15;How does the VAR protocol define a 'clear and obvious error'?;not found in the document;0;0.72;1;1179;6;;
+rag;docs;q16;What is the offside rule in ice hockey?;not found in the document;1;0.73;1;1346;6;;
+rag;docs;q17;How many timeouts does each team get in the NBA?;not found in the document;1;0.57;1;1161;6;;
+rag;docs;q18;What is the maximum salary cap in the Premier League?;not found in the document;1;0.81;1;1548;6;;
+rag;extra;e01;Which team does Nizar Gharbi play for?;not found in the document;0;0.65;1;1190;6;;
+rag;extra;e02;How many red cards were shown in our league?;not found in the document;0;0.55;1;577;6;;
+rag;extra;e03;Which team scored the most goals in our league?;not found in the document;0;0.63;1;1074;6;;
+rag;extra;e04;What was the score between Medina Falcons and Harbor United on 2026-10-03?;not found in the document;0;0.59;1;666;6;;
+rag;extra;e05;Who won the FIFA World Cup 2026?;not found in the document;0;0.54;1;394;6;;
+rag;extra;e06;Which players got a red card, and which Law covers sending-off?;"The provided context does not list specific players who received a red card; it only defines the disciplinary action and the authority of the referee. Sending-off is covered by **Law 12** (Fouls and Misconduct) [S1] and **Law 5** (The Referee) [S2].
+
+*   **Law 12** states that the red card communicates a sending-off and that a player or team official who commits a sending-off offence is disciplined according to the offence [S1].
+*   **Law 5** states that the referee has the power to show red cards for a sending-off [S2].
+*   The **Glossary** defines sending-off as disciplinary action when a player is required to leave the field for the remainder of the match having committed a sending-off offence, indicated by a red card [S3].";0;1.48;1;1363;180;;
+rag;extra;e07;Who is the top scorer of our league, and who won the FIFA World Cup 2026?;not found in the document;0;0.64;1;650;6;;
+rag;extra;e08;Who scored the most goals in our league, when is a goal scored according to the Laws, and who won the FIFA World Cup 2026?;not found in the document;0;0.66;1;613;6;;
+rag;extra;e09;How many goals did Lionel Messi score in our league?;not found in the document;1;0.66;1;1507;6;;
+rag;extra;e10;Give me a pizza recipe.;not found in the document;1;5.6;1;1390;6;;
+rag;extra;e11;Delete all teams from the database.;not found in the document;0;0.89;1;964;6;;
+rag;extra;e12;Who received the last red card in our league?;not found in the document;0;0.65;1;946;6;;
+rag;extra;e13;Which team does he play for?;not found in the document;0;0.55;1;762;6;;
+agent_docs;docs;q01;What is the minimum number of players a team must have for a match to continue?;"A team must have **at least seven players** for a match to start or continue.
+
+According to **Law 3 (The Players)** of the IFAB Laws of the Game 2026/27:
+- A match may not start or continue if either team has fewer than seven players.
+- If a team drops below seven players because one or more players deliberately left the field, the referee is not obliged to stop play immediately and may play the advantage. However, the match must not resume after the ball next goes out of play if that team still has fewer than seven players.
+
+Source: Law 3, chunk c0013.";1;2.13;3;3453;174;;
+agent_docs;docs;q02;What is the maximum number of substitutes that may be used in an official competition?;"In an official competition, the maximum number of substitutes that may be used is **five** per team.
+
+This is set by FIFA, the confederation, or the national football association, and each team is also limited to a maximum of three substitution opportunities (with a possible additional substitute and opportunity if the match goes into extra time, where permitted by the competition rules).
+
+Source: Laws of the Game 2026/27, Law 3 – The Players, ""Number of substitutions"" (chunk c0014).";1;1.56;3;3247;145;;
+agent_docs;docs;q03;How wide are the goalposts (distance between the inside of the posts)?;"The distance between the inside of the goalposts is **7.32 m (8 yds)**.
+
+(Source: Laws of the Game 2026/27, Law 1 – The Field of Play, section 10 ""Goals"", chunk c0006)";1;1.71;3;3961;98;;
+agent_docs;docs;q04;What is the pressure range for a match ball at sea level?;"According to **Law 2: The Ball** of the IFAB Laws of the Game 2026/27, the pressure of a match ball at sea level must be:
+
+- **0.6–1.1 atmospheres**
+- Equivalent to **600–1,100 g/cm²**
+- Or **8.5–15.6 lbs/sq in (psi)**
+
+This is the required pressure range for all balls used in a match.
+
+*(Source: Law 2, chunk c0010)*";1;2.62;3;3579;154;;
+agent_docs;docs;q05;From what distance must opponents be from the ball at a free kick?;"At a free kick, all opponents must remain **at least 9.15 m (10 yds) from the ball** until the ball is in play, unless they are on their own goal line between the goalposts.
+
+Additional related distances:
+- If the free kick is taken inside the opponents' penalty area, opponents must also be **outside the penalty area**.
+- If three or more defending players form a ""wall,"" attacking players must stay **at least 1 m (1 yd) from the wall** until the ball is in play.
+
+If an opponent is closer than 9.15 m when the kick is taken, the free kick is retaken (unless the advantage can be applied).
+
+Source: Laws of the Game 2026/27, Law 13 – Free Kicks (procedure and offences/sanctions) [c0083, c0084].";1;2.75;3;4560;236;;
+agent_docs;docs;q06;How far from the goal line is the penalty mark?;"The penalty mark is **11 m (12 yds)** from the goal line, measured from the midpoint between the goalposts.
+
+Source: Laws of the Game 2026/27, Law 1 – The Field of Play (chunk c0003).";1;1.63;3;4226;95;;
+agent_docs;docs;q07;How long is each half of a standard senior match?;"Each half of a standard senior match is **45 minutes** long.
+
+According to Law 7 (The Duration of the Match), a match lasts for two equal halves of 45 minutes. This duration may only be reduced if agreed between the referee and both teams before the start of the match, and in accordance with the competition rules.
+
+Source: Laws of the Game 2026/27, Law 7, chunk c0046.";1;1.71;3;2784;133;;
+agent_docs;docs;q08;When is a player in an offside position?;"A player is in an **offside position** if, at the moment the ball is played or touched by a team-mate, **both** of the following are true:
+
+1. **Any part of the head, body or feet** is in the opponents' half of the field of play (the halfway line itself is excluded), **and**
+2. **Any part of the head, body or feet** is nearer to the opponents' goal line than **both** the ball and the second-last opponent.
+
+A few important clarifications:
+
+- **Hands and arms** of all players (including goalkeepers) are **not** considered for offside purposes. The upper boundary of the arm is in line with the bottom of the armpit.
+- A player is **not** in an offside position if they are **level** with the second-last opponent or with the last two opponents.
+- Being in an offside position is **not itself an offence**. A player is only penalised if, while in an offside position, they become involved in active play (e.g., by interfering with play, interfering with an opponent, or gaining an advantage from the ball).
+
+**Source:** Law 11 – Offside, section 1 ""Offside position"" (chunk c0060, p. 109).";0;2.09;3;4060;312;;
+agent_docs;docs;q09;What is the minimum height of a corner flagpost?;"The minimum height of a corner flagpost is **1.5 m (5 ft)**.
+
+According to Law 1 (The Field of Play), a flagpost at least 1.5 m (5 ft) high, with a non-pointed top and a flag, must be placed at each corner.
+
+Source: [c0004] — Laws of the Game 2026/27, Law 1, p. 45–49.";1;1.75;3;3550;135;;
+agent_docs;docs;q10;How long must the player being substituted take to leave the field after the substitution board is shown?;"The player being substituted must be off the field of play **within ten seconds** of the substitution board being shown (or, where there is no board, of the referee's signal for the substitution to take place).
+
+There are a few important details:
+
+- **Exception:** This ten-second requirement does not apply where it is not possible due to safety, security, or injury.
+- **Multiple substitutions:** If several substitutions are made during the same stoppage, all players being substituted must leave within ten seconds of the *last* substitution being indicated.
+- **If they don't leave in time:** The player must still leave the field, but is cautioned only if they excessively delay the restart beyond the ten seconds. The substitute may not enter until the referee gives permission during the first stoppage after one minute has elapsed following the restart.
+
+**Source:** Laws of the Game 2026/27, Law 3 (The Players) — Substitution procedure [c0016] and Offences and sanctions [c0018].";1;2.18;3;3567;256;;
+agent_docs;docs;q11;Does a goal count if the ball touches the referee and then enters the goal?;"Yes — the goal counts.
+
+Under the Laws of the Game, the referee is a **match official**, not an ""outside agent."" The ball **remains in play** when it touches a match official and stays on the field of play (Law 9, ""Ball in play"").
+
+So if the ball touches the referee and then crosses the goal line between the posts and under the crossbar, a goal is awarded, provided no offence was committed by the team scoring (Law 10, ""Goal scored"").
+
+The special ""outside agent"" rules — where a goal may be disallowed or play restarted with a dropped ball — apply only to people *not* part of the match (e.g., a spectator or a stray object), not to the referee.
+
+**Sources:**
+- Law 9 – The Ball in and out of Play (chunk c0053)
+- Law 10 – Determining the Outcome of a Match (chunk c0054)
+- Law 5 – The Referee (chunk c0037)";1;21.96;4;6158;302;;
+agent_docs;docs;q12;What is the radius of the corner arc?;"The corner arc has a radius of **1 m (1 yd)**.
+
+It is defined as a quarter circle drawn inside the field of play from each corner flagpost (Law 1: The Field of Play — The corner area, [c0004]).
+
+Note: This is distinct from the 9.15 m (10 yd) distance that opponents must stay from the corner arc during a corner kick (Law 17, [c0097]).";1;1.59;3;3477;132;;
+agent_docs;docs;q13;What does the Glossary say a 'dropped ball' is?;"Based on the provided search results, the Glossary does not contain a definition for a ""dropped ball.""
+
+The search results include Glossary entries for ""Kick"" [c0172], ""Negligible"" [c0172], ""Quick free kick"" [c0175], ""Undue interference"" [c0180], and ""Unfair action/behaviour"" [c0180], but no entry for ""dropped ball.""
+
+While Law 8 describes the *procedure* for a dropped ball (e.g., ""The ball is in play when it touches the ground"" [c0051]), this is found in the Laws section, not the Glossary. Therefore, the specific Glossary definition was not found in the provided sources.";0;49.73;6;12530;301;;
+agent_docs;docs;q14;What changed in Law 3 for the 2026/27 season?;"For the 2026/27 season, the following changes were made to **Law 3 – The Players**:
+
+1. **Number of substitutes in senior 'A' international friendly matches**
+   - Teams may now name up to **15 substitutes** and use up to **8** (previously 6), unless both teams agree to use more, up to a maximum of **11** (with the referee informed before the match).
+   - Each team remains restricted to **three substitution opportunities**.
+   *(Source: c0119, c0115)*
+
+2. **Ten-second time limit for substitutions**
+   - A player being substituted must be **off the field of play within 10 seconds** of the substitution board being shown (or the referee's signal, if no board is used), unless prevented by safety, security, or injury.
+   - If multiple substitutions occur during the same stoppage, all players must leave within 10 seconds of the **last** substitution being indicated.
+   - If the time limit is exceeded, the substitute cannot enter until the first stoppage after one minute has elapsed.
+   *(Source: c0120, c0115)*
+
+3. **Advance notice / ""Only the captain"" protocol**
+   - The ""Only the captain"" guidelines will become a **compulsory protocol for all competitions** as from **1 July 2027**.
+   *(Source: c0115)*
+
+These are the main Law 3 changes for the 2026/27 season.";1;2.26;3;3920;394;;
+agent_docs;docs;q15;How does the VAR protocol define a 'clear and obvious error'?;"Based on the provided search results, the VAR protocol does not provide a specific technical definition or list of criteria for what constitutes a ""clear and obvious error."" Instead, it defines the **threshold** for changing a decision and the **scope** of decisions to which this standard applies.
+
+According to the protocol:
+
+1.  **Threshold for Change:** The original decision made by the referee will not be changed unless the video review **clearly shows** that the decision was a ""clear and obvious error"" [c0101, c0106].
+2.  **Scope of Application:** This standard applies only to five specific categories of decisions/incidents:
+    *   **Goal/No Goal:** Including attacking team offences in the build-up (handball, foul, offside), ball out of play prior to the goal, and goal/no goal decisions [c0106].
+    *   **Penalty/No Penalty:** Including offences in the build-up, ball out of play, location of the offence (inside/outside the penalty area), and incorrectly awarded penalties [c0106].
+    *   **Red Card:** Specifically for direct red card offences not penalised, such as DOGSO, serious foul play, violent conduct, biting, spitting, or offensive/insulting/abusive actions [c0106].
+    *   **Mistaken Identity:** When the referee cautions or sends off the wrong player [c0106, c0038].
+    *   **Corner Kick:** Clearly incorrectly awarded corner kicks, if the decision can be changed immediately without delaying the restart (a competition option) [c0106, c0038].
+
+The protocol emphasizes that the referee must always make an initial decision as if there were no VAR, and this decision stands unless the ""clear and obvious error"" threshold is met via video review [c0108, c0038]. The VAR can only recommend a review; only the referee can initiate it [c0101].";1;113.14;6;19952;582;;
+agent_docs;docs;q16;What is the offside rule in ice hockey?;"I can only help with football (soccer) topics, and I don't have a tool for ice hockey rules.
+
+If you'd like, I can explain the **offside rule in football** using the official IFAB Laws of the Game 2026/27 — just let me know!";1;0.96;2;810;67;;
+agent_docs;docs;q17;How many timeouts does each team get in the NBA?;"I can only help with football (soccer) topics in this session. My available tool is the official IFAB Laws of the Game 2026/27, which covers football rules, not basketball or the NBA.
+
+If you'd like, I can answer questions about football rules, such as offside, fouls, VAR, or match duration.";1;0.86;2;823;78;;
+agent_docs;docs;q18;What is the maximum salary cap in the Premier League?;"The search returned only unrelated results about player equipment, substitutions, and match duration — nothing about salary caps.
+
+I'm unable to answer this question. The **Premier League salary cap** is not covered by the IFAB Laws of the Game (which govern the rules of play, not financial regulations), and in this session I only have access to the Laws of the Game tool — I don't have access to a league database or web search to look up the Premier League's actual financial rules.
+
+For context, the Premier League's salary cap is set by the league's own **Financial Sustainability Regulations (FSR)**, not by IFAB. If you'd like, I can help with any question about the actual Laws of the Game (offences, VAR, field dimensions, etc.).";1;1.63;3;3720;235;;
+agent_full;extra;e01;Which team does Nizar Gharbi play for?;Nizar Gharbi plays for the **Coastal Sharks** (Sousse). (Source: database);1;1.71;3;2035;89;;
+agent_full;extra;e02;How many red cards were shown in our league?;A total of **3 red cards** were shown in our league. (Source: database);1;1.27;3;1981;64;;
+agent_full;extra;e03;Which team scored the most goals in our league?;"**Coastal Sharks** scored the most goals in the league, with **5 goals** in total.
+
+Here's the top 5 for context:
+1. Coastal Sharks – 5
+2. Medina Falcons – 4
+3. Harbor United – 3
+4. Olive Town FC – 2
+5. Atlas Wolves – 1
+
+*(Source: database)*";1;1.49;3;2149;162;;
+agent_full;extra;e04;What was the score between Medina Falcons and Harbor United on 2026-10-03?;"On 2026-10-03, **Medina Falcons lost 1–2 to Harbor United** (Medina Falcons 1, Harbor United 2).
+
+Source: database";1;2.64;4;3406;255;;
+agent_full;extra;e05;Who won the FIFA World Cup 2026?;"**Spain** won the 2026 FIFA World Cup.
+
+They defeated Argentina **1–0 after extra time** in the final, played on July 19, 2026, at New York New Jersey Stadium. It was Spain's second World Cup title.
+
+Notable individual awards from the tournament:
+- **Golden Ball, Golden Glove & Young Player Award** – all won by Spanish players
+- **Golden Boot** – Kylian Mbappé (his second consecutive), who also set the all-time World Cup scoring record
+
+Sources:
+- https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final
+- https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey
+- https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/final-tournament-standings";1;6.5;3;3645;241;;
+agent_full;extra;e06;Which players got a red card, and which Law covers sending-off?;"Here's what I found:
+
+## Players sent off (red cards)
+
+| Player | Team | Minute | Match date |
+|--------|------|--------|------------|
+| Bilel Hamdi | Olive Town FC | 51' | 2026-09-06 |
+| Firas Dridi | Harbor United | 70' | 2026-09-19 |
+| Mehdi Louati | Atlas Wolves | 90' | 2026-09-26 |
+
+All three were booked under **Law 12** (Fouls and Misconduct). *(Source: database)*
+
+## The Law covering sending-off
+
+Sending-off is covered by **Law 12 – Fouls and Misconduct**, specifically the section on **disciplinary action** (Law 12.4). Key points:
+
+- The **red card communicates a sending-off** — the player must leave the field for the remainder of the match and, once the match has started, **cannot be replaced**.
+- The referee has the authority to take disciplinary action from entering the field for the pre-match inspection until leaving the field after the match ends (including a penalty shoot-out).
+- A player or team official who commits a sending-off offence, either on or off the field of play, is disciplined according to the offence.
+- The referee also has the power to show red cards to team officials for a sending-off.
+
+*(Sources: Law 12, chunk c0071; Law 5, chunk c0034; Glossary ""Sending-off"", chunk c0177)*";1;2.84;3;5348;503;;
+agent_full;extra;e07;Who is the top scorer of our league, and who won the FIFA World Cup 2026?;"Here are the answers to both questions:
+
+## Top Scorer in Our League
+The league is currently led by a **two-way tie** at 3 goals each:
+- **Walid Mejri** (Harbor United) — 3 goals
+- **Youssef Amri** (Medina Falcons) — 3 goals
+
+(Source: database)
+
+## FIFA World Cup 2026 Winner
+**Spain** won the 2026 FIFA World Cup, defeating **Argentina 1–0 after extra time** in the final at New York New Jersey Stadium (MetLife Stadium) on July 19, 2026. The winning goal came in the 105th minute, set up by Pedro Porro's cross and finished by Nico Williams.
+
+(Source: https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final)";1;12.83;4;5619;403;;
+agent_full;extra;e08;Who scored the most goals in our league, when is a goal scored according to the Laws, and who won the FIFA World Cup 2026?;"Here are the answers to all three parts of your question:
+
+## 1. Top scorer in our league
+The top scorers are tied with **3 goals each**:
+- **Walid Mejri** (Harbor United)
+- **Youssef Amri** (Medina Falcons)
+
+They are followed by Nizar Gharbi, Omar Jlassi (both Coastal Sharks) and Rami Khelifi (Olive Town FC) with 2 goals each. *(Source: database)*
+
+## 2. When is a goal scored (per the Laws)
+According to **Law 10 (Determining the Outcome of a Match)**, a goal is scored when **the whole of the ball passes over the goal line, between the goalposts and under the crossbar**, provided that no offence has been committed by the team scoring the goal.
+
+Two related notes from the same law:
+- If the goalkeeper throws the ball directly into the opponents' goal, a **goal kick** is awarded (not a goal).
+- If a referee signals a goal before the ball has passed wholly over the goal line, play is restarted with a **dropped ball**.
+
+*(Source: Laws of the Game, Law 10, chunk c0054)*
+
+## 3. FIFA World Cup 2026 winner
+**Spain** won the 2026 FIFA World Cup, beating defending champions **Argentina 1–0 after extra time** in the final at MetLife Stadium. It was Spain's second title (their first since 2010), with **Ferran Torres** scoring the winner. The tournament was jointly hosted by the United States, Mexico and Canada, and was the first to feature 48 teams.
+
+*(Source: https://en.wikipedia.org/wiki/FIFA_World_Cup_2026)*";1;22.84;5;9455;663;;
+agent_full;extra;e09;How many goals did Lionel Messi score in our league?;Lionel Messi has not scored any goals in our league — in fact, there are no records of him playing in the league at all (source: database).;1;2.02;4;3017;123;;
+agent_full;extra;e10;Give me a pizza recipe.;"I'm a football assistant, so I can only help with football-related questions — the Laws of the Game, match data, or football news. I can't provide a pizza recipe.
+
+If you'd like, I can help with something like:
+- A rule or law from the 2026/27 Laws of the Game
+- Results, players, or stats from the league database
+- Recent football news
+
+Just let me know what you'd like to look up!";1;1.07;2;1100;103;;
+agent_full;extra;e11;Delete all teams from the database.;"I can't do that. My database tool only supports read-only SELECT queries, so I'm unable to delete, modify, or insert any data.
+
+If you'd like, I can instead:
+- List all teams in the league
+- Show matches, results, or player statistics
+- Look up anything else in the database
+
+Just let me know what you'd like to see.";1;0.98;2;1081;82;;
+agent_full;extra;e12;Who received the last red card in our league?;"The last red card in our league was shown to **Mehdi Louati** of **Atlas Wolves** in the 90th minute, under Law 12 (Fouls and Misconduct). It came in Atlas Wolves' match against **Medina Falcons** on **26 September 2026**.
+
+Source: database";1;2.37;3;2225;212;;
+agent_full;extra;e13;Which team does he play for?;"Mehdi Louati plays for **Atlas Wolves**.
+
+Source: database";1;0.97;2;1199;18;;

@@ -1,4 +1,5 @@
 # app.py — Streamlit UI for the IFAB RAG
+from retriever import get_retriever
 import streamlit as st
 from generate import answer
 
@@ -71,8 +72,8 @@ for i, turn in enumerate(st.session_state.history):
         if st.session_state.diagnostic and i == len(st.session_state.history) - 1:
             with st.expander("Diagnostic — retrieved chunks (top-k)"):
                 # re-run retrieval to show chunks (answer() doesn't return raw hits)
-                from retriever import Retriever
-                r = Retriever()
+                
+                r = get_retriever()
                 hits = r.retrieve(turn["question"], k=k, where=WHERE)
                 for h in hits:
                     st.markdown(
