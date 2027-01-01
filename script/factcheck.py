@@ -3,7 +3,8 @@ from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage
 from langchain_groq import ChatGroq
 from tools import search_laws, query_database
-
+from dotenv import load_dotenv
+load_dotenv()
 FACT_MODEL = "openai/gpt-oss-20b"
 
 PROMPT = """You are an independent fact-checker. You receive a question, the evidence already

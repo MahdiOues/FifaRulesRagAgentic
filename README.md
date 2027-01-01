@@ -148,8 +148,9 @@ To use it from another MCP client, register a stdio server whose command is the 
 ## Fact-checking agent
 
 `script/factcheck.py` runs after the self-review. It uses a different model, searches the
-sources itself and can send the draft back once. It adds LLM calls and latency. In our
-referee test question it approved a wrong answer, so it is a second opinion, not a guarantee.
+sources itself and can send the draft back once. It adds LLM calls and latency. In an
+isolated test it caught a deliberately false claim about a player's team, but on our referee
+question it approved a wrong answer, so it is a second opinion, not a guarantee.
 
 ## Evaluation
 
