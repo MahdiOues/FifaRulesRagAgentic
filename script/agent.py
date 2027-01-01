@@ -9,7 +9,7 @@ from langgraph.prebuilt import ToolNode
 from generate import MODEL
 from retriever import get_retriever
 from tools import TOOLS
-
+from factcheck import check
 MAX_TOOL_ROUNDS, MAX_REVISIONS, REFLECT = 4, 1, True
 LOG = Path(__file__).resolve().parent / "traces.jsonl"
 get_retriever()   # load once, before tools run in parallel
@@ -47,6 +47,8 @@ agent = base.bind_tools(TOOLS)
 class State(MessagesState):
     tool_rounds: int
     revisions: int
+    fact_checks: int
+    fact_verdict: str
 
 def is_question(m):
     return m.type == "human" and m.name != "reviewer"
@@ -64,7 +66,7 @@ def clean(text):
     return re.sub(r"(?s)^.*</think>", "", text).strip()
 def guard(state):
     q = state["messages"][-1].content
-    out = {"tool_rounds": 0, "revisions": 0}          # reset for each question
+    out = {"tool_rounds": 0, "revisions": 0, "fact_checks": 0, "fact_verdict": ""}        # reset for each question
     if len(q) > 1000 or BLOCKED.search(q):
         out["messages"] = [AIMessage("I can't process this request.")]
     return out
@@ -95,13 +97,25 @@ def review(state):
         return {"revisions": state["revisions"] + 1,
                 "messages": [HumanMessage(verdict, name="reviewer")]}
     return {"revisions": state["revisions"]}
-
+def factcheck(state):
+    if state["fact_checks"] >= 1:                    # one check per question
+        return {"fact_checks": state["fact_checks"]}
+    msgs = context(state["messages"])
+    transcript = "\n\n".join(f"{m.type.upper()}: {m.content}" for m in msgs if m.content)
+    problem = check(transcript)
+    out = {"fact_checks": 1}
+    if problem:
+        out["messages"] = [HumanMessage(f"REVISE (fact-checker): {problem}", name="reviewer")]
+    else:
+        out["fact_verdict"] = "OK" if problem == "" else "check unavailable"
+    return out
 b = StateGraph(State)
 b.add_node("guard", guard)
 b.add_node("agent", agent_node)
 b.add_node("tools", ToolNode(TOOLS))
 b.add_node("count", tool_counter)
 b.add_node("review", review)
+b.add_node("factcheck", factcheck)
 b.add_edge(START, "guard")
 b.add_conditional_edges("guard",
     lambda s: END if s["messages"][-1].type == "ai" else "agent", [END, "agent"])
@@ -110,6 +124,9 @@ b.add_conditional_edges("agent",
 b.add_edge("tools", "count")
 b.add_edge("count", "agent")
 b.add_conditional_edges("review",
+    lambda s: "agent" if s["messages"][-1].name == "reviewer" else "factcheck",
+    ["agent", "factcheck"])
+b.add_conditional_edges("factcheck",
     lambda s: "agent" if s["messages"][-1].name == "reviewer" else END, ["agent", END])
 graph = b.compile(checkpointer=InMemorySaver())
 
@@ -131,6 +148,8 @@ def ask(question, thread_id="default"):
         for step in graph.stream({"messages": [HumanMessage(question)]},
                                  config, stream_mode="updates"):
             for node, update in step.items():
+                if update and update.get("fact_verdict"):
+                    trace.append(f"FACT-CHECK: {update['fact_verdict']}")
                 for m in (update or {}).get("messages", []):
                     if m.type == "tool":
                         trace.append(f"OBSERVATION ({m.name}): {m.content[:300]}")

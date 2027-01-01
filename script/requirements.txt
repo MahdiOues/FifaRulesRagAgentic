@@ -11,3 +11,4 @@ langchain-groq
 ddgs
 matplotlib
 openpyxl
+mcp<2

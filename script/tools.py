@@ -8,6 +8,22 @@ from prompt import dedupe_prefer_laws
 DB = Path(__file__).resolve().parent / "football.db"
 MAX_ROWS = 50
 
+
+def expand(hits):
+    """If a hit belongs to a short Law (3 chunks or fewer), add the rest of that Law."""
+    r = get_retriever()
+    out, seen = list(hits), {h["chunk_id"] for h in hits}
+    for h in hits:
+        if h["part"] != "Laws":
+            continue
+        siblings = [c for c in r.chunks.values()
+                    if c["part"] == "Laws" and c["law_num"] == h["law_num"]]
+        if len(siblings) <= 3:
+            for c in siblings:
+                if c["chunk_id"] not in seen:
+                    out.append(c)
+                    seen.add(c["chunk_id"])
+    return out
 @tool
 def search_laws(query: str, include_law_changes: bool = False) -> str:
     """Search the official IFAB Laws of the Game 2026/27. Use for rules, definitions,
@@ -17,7 +33,7 @@ def search_laws(query: str, include_law_changes: bool = False) -> str:
     if include_law_changes:
         hits = r.retrieve(query, k=4, where={"part": "Law changes 2026/27"})
     else:
-        hits = dedupe_prefer_laws(r.retrieve(query, k=5))[:4]
+        hits = expand(dedupe_prefer_laws(r.retrieve(query, k=5))[:4])
     if not hits:
         return "NO_RESULTS"
     return "\n\n".join(
